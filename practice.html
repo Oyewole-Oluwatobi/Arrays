@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter your value" id="input">
+    <button onclick="addButton()">Add</button>
+    <div id="showHere">Items show here</div>
+</body>
+<script>
+    const ourItems = []
+    function addButton() {
+        const inputValue = input.value
+        if (inputValue == '') {
+            alert('ode input something')
+        } else {
+            ourItems.push(inputValue)
+            console.log(ourItems);
+            input.value = ''
+            showItems()
+        }
+    }
+    function showItems() {
+        showHere.innerHTML = ''
+        for(i = 0; i < ourItems.length; i++) {
+            showHere.innerHTML += `<p>${i+1}. ${ourItems[i]}</P>`
+        }
+    }
+</script>
+</html>
