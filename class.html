@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f5f5f5;
+            --surface: #ffffff;
+            --border: #e0e0e0;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b6b6b;
+            --accent: #1a1a1a;
+            --accent-hover: #333333;
+            --secondary: #ff0 --danger: #d32f2f;
+            --badge: #1a1a1a;
+            --radius: 10px;
+        }
+
+        body {
+            font-family:
+                "Segoe UI",
+                system-ui,
+                -apple-system,
+                sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Header ── */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .cart-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--text-primary);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cart-count {
+            background-color: var(--badge);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -6px;
+            right: -8px;
+        }
+
+        /* ── Main layout ── */
+        main {
+            flex: 1;
+            max-width: 680px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* ── Section heading ── */
+        .section-heading {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .section-subtext {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ── Add item card ── */
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 44px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 0 14px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--bg);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            background: var(--surface);
+        }
+
+        input[type="text"]::placeholder {
+            color: #b0b0b0;
+        }
+
+        .btn {
+            height: 44px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                background-color 0.2s,
+                transform 0.1s;
+            white-space: nowrap;
+            align-self: flex-end;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: var(--acccent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* ── Cart list ── */
+        .cart-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .cart-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cart-item {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-index {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #b0b0b0;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .item-name {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .item-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3px 10px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #c0c0c0;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+            border-radius: 6px;
+            transition:
+                color 0.2s,
+                background-color 0.2s;
+        }
+
+        .btn-remove:hover {
+            color: var(--danger);
+            background-color: #fdecea;
+        }
+
+        .btn-remove svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            background-color: var(--surface);
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+            /* font-size: 0.9rem; */
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* ── Summary bar ── */
+        .summary-bar {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .summary-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .summary-stat .label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-stat .value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .btn-clear {
+            background-color: #fdecea;
+            color: var(--danger);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-clear:hover {
+            background-color: #f9c8c5;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            main {
+                margin: 24px auto;
+                gap: 24px;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                height: 48px;
+            }
+
+            .summary-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-clear {
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Mini Shop</div>
+        <div class="cart-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <!-- Add item -->
+        <div>
+            <h1 class="section-heading">Your Cart</h1>
+            <p class="section-subtext">
+                Add items to practice working with arrays.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="input-row">
+                <div class="input-wrapper">
+                    <label for="itemInput">Item name</label>
+                    <input autofocus type="text" id="itemInput" placeholder="e.g. Wireless Headphones"
+                        autocomplete="off" />
+                </div>
+                <button onclick="addItem()" class="btn btn-primary" id="addBtn">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary bar (hidden until items exist) -->
+        <div class="summary-bar" id="summaryBar" style="display: none">
+            <div class="summary-stat">
+                <span class="label">Total Items</span>
+                <span class="value" id="totalItems">0</span>
+            </div>
+            <div class="summary-stat">
+                <span class="label">Last Added</span>
+                <span class="value" id="lastAdded" style="font-size: 0.95rem">—</span>
+            </div>
+            <button class="btn-clear" onclick="deleteAll()">Clear All</button>
+        </div>
+
+        <!-- Cart list -->
+        <section class="cart-section">
+            <div class="cart-header">
+                <h2 class="section-heading" style="font-size: 1rem">Items</h2>
+            </div>
+
+            <!-- Empty state (shown by default) -->
+            <div class="empty-state" id="emptyState">
+                <span>🛒</span>
+                No items yet — add one above!
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Update Item</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-wrapper">
+                    <label for="itemInput">Item name</label>
+                    <input autofocus type="text" id="editInput" placeholder="e.g. Wireless Headphones"
+                        autocomplete="off" />
+                </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button data-bs-dismiss="modal" onclick="saveEdit()" type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allItems = []
+        let editIndex;
+
+        const addItem = () => {
+            const userInput = document.getElementById('itemInput').value
+            if (userInput.trim() == '') {
+                alert('input cannot be empty')
+            } else {
+                // console.log(userInput);
+                allItems.push(userInput)
+                summaryBar.style.display = 'block'
+                console.log(allItems);
+                showCart()
+                document.getElementById('itemInput').value = ''
+            }
+        };
+
+        const deleteItem = (i) => {
+            // console.log(i);
+            const confirmation = confirm("Are you sure you want to delete?")
+            console.log(confirmation);
+            if (confirmation) {
+                allItems.splice(i, 1)
+                showCart()
+            } else {
+                showCart()
+            }
+        }
+
+        const deleteAll = () => {
+            const confirmation = confirm("Are you sure you want to delete everything?!🙄")
+            console.log(confirmation);
+            if (confirmation) {
+                allItems.splice(0, allItems.length)
+                showCart()
+            } else {
+                showCart()
+            }
+        }
+
+        const editItem = (i) => {
+            editIndex = i
+            editInput.value = allItems[i]
+        }
+
+        const saveEdit = () => {
+            const userEdit = document.getElementById('editInput').value
+            if (userEdit.trim() == '') {
+                alert('input cannot be empty')
+            } else {
+                // console.log(userEdit);
+                allItems.splice(editIndex,1,userEdit)
+                summaryBar.style.display = 'block'
+                console.log(allItems);
+                showCart()
+                document.getElementById('editInput').value = ''
+            }
+        }
+
+        function showCart() {
+            const arrayLength = allItems.length;
+            emptyState.innerHTML = ''
+            for (let index = 0; index < allItems.length; index++) {
+                const element = allItems[index];
+                emptyState.innerHTML += `
+                <p style="margin: 10px 0;">${index + 1}. ${element} <button class="btn" onclick="deleteItem(${index})">Delete</button>&nbsp;&nbsp;<button data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn" onclick="editItem(${index})">Edit</button></p>
+                `
+            }
+            cartCount.innerText = arrayLength
+            totalItems.innerText = arrayLength
+            lastAdded.innerText = arrayLength > 0 ? allItems[arrayLength - 1] : '-'
+        }
+    </script>
+</body>
+
+</html>
