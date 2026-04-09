@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Meal Planner</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 20s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: float 15s infinite ease-in-out reverse;
+            z-index: 0;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .meal-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo and Header Design */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .logo-box {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .logo-box i {
+            font-size: 3rem;
+            color: white;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header p {
+            color: #999;
+            font-size: 1.1rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-group .form-control {
+            border-radius: 10px 0 0 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            animation: fadeInLeft 0.8s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 0 10px 10px 0;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: fadeInRight 0.8s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: none;
+            font-weight: 500;
+            animation: slideInDown 0.4s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .meals-list {
+            margin-top: 30px;
+        }
+
+        .meals-list h5 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .meal-item {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .meal-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .meal-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.05rem;
+            text-transform: capitalize;
+        }
+
+        .meal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            border: none;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #da190b;
+            transform: scale(1.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 1.1rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .meal-container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .meal-item {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .meal-name {
+                flex-basis: 100%;
+            }
+
+            .meal-actions {
+                flex-basis: 100%;
+            }
+
+            .input-group .form-control {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .meal-container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn-action {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+
+            .meal-name {
+                font-size: 0.95rem;
+            }
+        }
+
+        .cool-btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .cool-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .cool-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="meal-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo-box">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h1>My Meals</h1>
+                <p>Plan your cooking adventure</p>
+            </div>
+
+            <!-- Alert Message -->
+            <div id="alertContainer"></div>
+
+            <!-- Input Section -->
+            <div class="input-group input-group-lg">
+                <input type="text" class="form-control" id="mealInput" placeholder="Enter the meal you want to cook..."
+                    autofocus>
+                <button class="btn btn-add text-white" onclick="addMeal()">
+                    <i class="fas fa-plus"></i> Add Meal
+                </button>
+            </div>
+
+            <!-- Meals List -->
+            <div class="meals-list">
+                <h5><i class="fas fa-list-check"></i> Your Meals</h5>
+                <div id="showMeal" class="empty-state">
+                    <i class="fas fa-bowl-food"
+                        style="font-size: 2rem; color: #ddd; margin-bottom: 10px; display: block;"></i>
+                    No meals added yet. Start planning!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Meal Name</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" autofocus id="editMealInput" placeholder="Enter your changes"
+                        autocomplete="off" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" data-bs-dismiss="modal" onclick="saveMeal()" class="btn btn-primary">Save
+                        changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let allMeal = []
+        let editIndex;
+
+        const formatMeals = (userMeal) => {
+            return userMeal.trim().toLowerCase();
+        }
+
+        function addMeal() {
+            const namesOfMeal = mealInput.value;
+            const formattedMeal = formatMeals(namesOfMeal);
+
+            if (formattedMeal == "") {
+                alert("Enter something first!");
+                return;
+            }
+
+            if (allMeal.includes(formattedMeal)) {
+                alert(`You don cook ${formattedMeal} already, cook something else`)
+                // showMeal.innerHTML = `You don cook ${formattedMeal} already, cook something else`;
+                displayMeal()
+            } else {
+                allMeal.push(formattedMeal);
+                alert(`${formattedMeal} added successfully`)
+                // showMeal.innerHTML = `${formattedMeal} added successfully`;
+                displayMeal()
+            }
+
+            mealInput.value = "";
+        }
+        const deleteMeal = (i) => {
+            const confirmation = confirm("Are you sure you want to delete?")
+            console.log(confirmation);
+            if (confirmation) {
+                allMeal.splice(i, 1)
+                displayMeal()
+            } else {
+                displayMeal()
+            }
+        }
+
+        const editMeal = (i) => {
+            editIndex = i
+            editMealInput.value = allMeal[i]
+        }
+
+        function saveMeal() {
+            const userEditMeal = document.getElementById('editMealInput').value
+            if (userEditMeal.trim() == '') {
+                alert('input cannot be empty')
+            } else {
+                allMeal.splice(editIndex, 1, userEditMeal)
+                console.log(allMeal);
+                displayMeal()
+                document.getElementById('editMealInput').value = ''
+            }
+        }
+
+        function displayMeal() {
+            showMeal.innerHTML = ''
+            if (allMeal.length === 0) {
+                showMeal.innerHTML = '<i class="fas fa-bowl-food" style="font-size: 2rem; color: #ddd; margin-bottom: 10px; display: block;"></i>No meals added yet. Start planning!'
+                return
+            }
+            for (let index = 0; index < allMeal.length; index++) {
+                const element = allMeal[index];
+                showMeal.innerHTML += `<p>${index + 1}. ${element} <button class="cool-btn" onclick="deleteMeal(${index})">Delete</button>&nbsp;&nbsp;<button data-bs-toggle="modal" data-bs-target="#exampleModal" class="cool-btn" onclick="editMeal(${index})">Edit</button><p/>`
+            }
+        }
+    </script>
+</body>
+
+</html>
